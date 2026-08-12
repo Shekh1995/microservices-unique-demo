@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: himanshu-config
+  labels:
+    app: himanshu-microservices
+data:
+  APP_ENV: production
+  AUTH_SERVICE_URL: http://himanshu-auth:3001
+  CATALOG_SERVICE_URL: http://himanshu-catalog:3002
+  ORDER_SERVICE_URL: http://himanshu-order:3003
+  NOTIFICATION_SERVICE_URL: http://himanshu-notification:3004

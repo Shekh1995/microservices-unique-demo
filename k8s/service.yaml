@@ -1,0 +1,75 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: himanshu-gateway
+  labels:
+    app: himanshu-gateway
+spec:
+  selector:
+    app: himanshu-gateway
+  ports:
+    - port: 80
+      targetPort: 8080
+      protocol: TCP
+      name: http
+  type: LoadBalancer
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: himanshu-auth
+  labels:
+    app: himanshu-auth
+spec:
+  selector:
+    app: himanshu-auth
+  ports:
+    - port: 3001
+      targetPort: 3001
+      protocol: TCP
+      name: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: himanshu-catalog
+  labels:
+    app: himanshu-catalog
+spec:
+  selector:
+    app: himanshu-catalog
+  ports:
+    - port: 3002
+      targetPort: 3002
+      protocol: TCP
+      name: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: himanshu-order
+  labels:
+    app: himanshu-order
+spec:
+  selector:
+    app: himanshu-order
+  ports:
+    - port: 3003
+      targetPort: 3003
+      protocol: TCP
+      name: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: himanshu-notification
+  labels:
+    app: himanshu-notification
+spec:
+  selector:
+    app: himanshu-notification
+  ports:
+    - port: 3004
+      targetPort: 3004
+      protocol: TCP
+      name: http

@@ -1,0 +1,15 @@
+{
+  "name": "himanshu-microservices-platform",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "services/*"
+  ],
+  "scripts": {
+    "dev": "docker compose up --build",
+    "down": "docker compose down -v",
+    "install:all": "npm install --workspaces",
+    "lint": "node --check services/gateway/server.js && node --check services/auth/server.js && node --check services/catalog/server.js && node --check services/order/server.js && node --check services/notification/server.js",
+    "test": "echo 'No automated tests configured yet'"
+  }
+}
