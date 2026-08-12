@@ -1,29 +1,158 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: himanshu-microservices
+  name: himanshu-gateway
   labels:
-    app: himanshu-microservices
+    app: himanshu-gateway
 spec:
-  replicas: 2
+  replicas: 1
+
   selector:
     matchLabels:
-      app: himanshu-microservices
+      app: himanshu-gateway
+
   template:
     metadata:
       labels:
-        app: himanshu-microservices
+        app: himanshu-gateway
+
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+
       containers:
         - name: gateway
-          image: himanshu-gateway:latest
+          image: shekhar013/himanshu-gateway:latest
+          imagePullPolicy: Always
+
           ports:
-            - containerPort: 8080
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+
+          env:
+            - name: PORT
+              value: "8080"
+
+            - name: AUTH_SERVICE_URL
+              value: "http://himanshu-auth:3001"
+
+            - name: CATALOG_SERVICE_URL
+              value: "http://himanshu-catalog:3002"
+
+            - name: ORDER_SERVICE_URL
+              value: "http://himanshu-order:3003"
+
+            - name: NOTIFICATION_SERVICE_URL
+              value: "http://himanshu-notification:3004"
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: himanshu-auth
+  labels:
+    app: himanshu-auth
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: himanshu-auth
+
+  template:
+    metadata:
+      labels:
+        app: himanshu-auth
+
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+
+      containers:
         - name: auth
-          image: himanshu-auth:latest
+          image: shekhar013/himanshu-auth:latest
+          imagePullPolicy: Always
+
           ports:
-            - containerPort: 3001
+            - name: http
+              containerPort: 3001
+              protocol: TCP
+
+          env:
+            - name: PORT
+              value: "3001"
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: himanshu-catalog
+  labels:
+    app: himanshu-catalog
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: himanshu-catalog
+
+  template:
+    metadata:
+      labels:
+        app: himanshu-catalog
+
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+
+      containers:
         - name: catalog
-          image: himanshu-catalog:latest
+          image: shekhar013/himanshu-catalog:latest
+          imagePullPolicy: Always
+
           ports:
-            - containerPort: 3002
+            - name: http
+              containerPort: 3002
+              protocol: TCP
+
+          env:
+            - name: PORT
+              value: "3002"
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
